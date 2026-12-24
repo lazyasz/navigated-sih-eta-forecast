@@ -1,76 +1,39 @@
-# NAVIGATED — Dynamic Forecast of Expected Time of Arrival (ETA) for Coaching Trains
+# NAVIGATED — Dynamic Coaching Train ETA Forecast
 
-**Smart India Hackathon 2026**  
-**Problem Statement ID:** `SIH26028`  
-**Theme:** Smart Automation | **Category:** Software  
-**Team Name:** NAVIGATED  
+Prototype built for **Smart India Hackathon 2026** (Problem Statement `SIH26028`, Theme: Smart Automation).
 
----
+## Overview
 
-## 🌟 Executive Summary
+Static railway timetables and sparse station updates miss section-level delays such as winter fog, caution orders, signal aspects, and train bunching. NAVIGATED models a prototype workflow for dynamic coaching-train ETA forecasting with uncertainty ranges, serving two distinct user groups: passengers and section controllers.
 
-Conventional Indian Railway coaching train tracking (NTES) relies on static timetable logic or coarse linear extrapolation between sporadic station checkpoints. It fails to account for section-level dynamics, seasonal winter fog along river basins, signal interlocking priorities, and headway train bunching.
+> **Scope note:** This is a hackathon MVP prototype using simulated corridor data and demo forecasts. Metrics shown inside the interface represent prototype scenarios, not live railway measurements.
 
-**NAVIGATED** is an AI-driven dynamic forecasting engine that:
-1. **Decomposes journeys** into high-resolution inter-station physical blocks.
-2. **Fuses multi-source telemetry** (GPS/RFID, signal interlocking, weather index, track caution orders, gradient/curvature).
-3. **Employs a Hybrid ML Ensemble** (Gradient Boosted Trees + Bi-LSTM Delay Propagation).
-4. **Calculates continuous dynamic ETAs with uncertainty bands** (e.g. `9:08 AM ± 4 min`, High/Medium confidence).
-5. **Continuous Self-Learning Loop**: Compares predicted vs. actual arrivals to retrain and improve accuracy over time.
+## Key Artifacts
 
----
+- [Project Brief](docs/project-brief.md) — Problem framing, user personas, MVP scope boundaries, and hackathon retrospective.
 
-## 🚀 Key Modules & UI Features
+## Included Modules
 
-- 🚆 **Passenger Live Portal**:
-  - Live Coaching Train selector (12301 Howrah Rajdhani, 22436 Vande Bharat, 12004 Shatabdi, 12802 Purushottam Exp).
-  - Continuous dynamic ETA with $\pm$ confidence bands.
-  - Section-level weather & fog advisory alerts.
-  - Connecting cab & feeder protection status.
-- 🎛️ **Railway Traffic Control Room (Section Controller Desk)**:
-  - Interactive SVG schematic corridor visualizer with automatic block signaling lamps.
-  - Train bunching radar & headway clash prevention.
-  - Top corridor delay hotspot bars.
-- ⚡ **Disruption & What-If Sandbox**:
-  - 1-click incident injections: Dense Winter Fog in Yamuna basin, Track Renewal caution order at Mirzapur, Freight loop blockage, Signal aspect failures.
-  - Simulation time accelerator ($1\times, 5\times, 15\times$).
-- 🧠 **AI/ML Engine & Feedback Calibration**:
-  - Real-time MAE error reduction tracking ($15.6 \text{ min} \rightarrow 1.8 \text{ min}$).
-  - Feature importance radar chart.
-  - Error residual distribution histogram.
-  - 1-click automated closed-loop retraining trigger.
-- 🔌 **Dynamic ETA Open API Hub**:
-  - REST & WebSocket endpoints ready for plug-and-play integration with NTES and Rail Madad.
+- **Passenger view:** Train selector, ETA display with confidence band, weather/fog advisories, and feeder/cab status indicators.
+- **Section controller desk:** Corridor block visualizer, headway/bunching indicator, and delay hotspot summary.
+- **Disruption sandbox:** Simulated scenario toggles (fog, track renewal caution order, loop blockage, signal failure) with time acceleration controls.
+- **Model feedback panel:** Prototype tracking view illustrating forecast error over simulated updates.
 
----
+## Repository Structure
 
-## 🛠️ How to Run
-
-### Prerequisites
-- Python 3.10+ (Python 3.14 recommended)
-- Standard packages: `fastapi`, `uvicorn`, `websockets` (already installed)
-
-### Quick Start
-Run from PowerShell or Command Prompt:
-
-```powershell
-# Navigate to project directory
-cd C:\Users\dhruv\.gemini\antigravity-ide\scratch\navigated-sih-mvp
-
-# Run with Python
-py run_app.py
+```text
+navigated-sih-eta-forecast/
+├── backend/       Python server, simulated data, and forecast engine
+├── docs/          Project brief and scoping notes
+├── frontend/      Static HTML/CSS/JS interface and SVG assets
+├── scripts/       Windows launcher scripts (start.bat, start.ps1)
+└── run_app.py     Application entry point
 ```
-Or double click `start.bat` / run `./start.ps1`.
 
-The application will start on `http://127.0.0.1:8000` and automatically open your default browser.
+## Local Setup (Reference)
 
----
+```bash
+python run_app.py
+```
 
-## 📡 Key REST API Endpoints
-
-- `GET /api/v1/trains` — Active coaching train fleet status
-- `GET /api/v1/trains/{train_no}/eta` — Section-level dynamic ETA forecast & confidence interval
-- `GET /api/v1/sections/status` — Real-time block occupancy and active caution orders
-- `POST /api/v1/disruptions/inject` — Inject What-If scenario (fog, maintenance, signal failure)
-- `POST /api/v1/retrain` — Execute closed-loop automated retraining
-- `WS /ws/live` — Real-time telemetry streaming socket
+Windows helper scripts: `scripts/start.bat` or `scripts/start.ps1`.

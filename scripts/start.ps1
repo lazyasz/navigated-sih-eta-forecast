@@ -4,4 +4,5 @@ Write-Host "  NAVIGATED - Dynamic Coaching Train ETA Forecast (SIH 2026)" -Foreg
 Write-Host "  Problem Statement: SIH26028" -ForegroundColor Yellow
 Write-Host "==========================================================" -ForegroundColor Cyan
 
+Set-Location (Split-Path -Parent $PSScriptRoot)
 py run_app.py
