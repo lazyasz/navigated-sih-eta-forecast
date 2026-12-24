@@ -6,7 +6,7 @@ Prototype built for **Smart India Hackathon 2026** (Problem Statement `SIH26028`
 
 Static railway timetables and sparse station updates miss section-level delays such as winter fog, caution orders, signal aspects, and train bunching. NAVIGATED models a prototype workflow for dynamic coaching-train ETA forecasting with uncertainty ranges, serving two distinct user groups: passengers and section controllers.
 
-> **Scope & attribution note:** This is a hackathon MVP prototype using simulated corridor data and heuristic/demo forecasts. Metrics shown inside the interface represent prototype scenarios, not production railway measurements. Implementation code reflects hackathon teamwork and assisted prototyping.
+> **Scope note:** This is a hackathon MVP prototype using simulated corridor data and demo forecasts. Metrics shown inside the interface represent prototype scenarios, not live railway measurements.
 
 ## Key Artifacts
 
